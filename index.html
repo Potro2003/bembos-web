@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bembos | Operaciones digitales</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><div class="brand"><img src="assets/logo.png" alt="Bembos"></div><div><span class="kicker">PLATAFORMA DE DEMOSTRACIÓN</span><h1>Operaciones digitales</h1></div><div id="serviceBadge" class="service on">● Canal operativo</div></header>
+<main>
+<div id="toast" class="toast" role="status"></div>
+<section class="stats">
+<article><small>PEDIDOS REGISTRADOS</small><strong id="total">0</strong></article>
+<article><small>EN COLA</small><strong id="queued">0</strong></article>
+<article><small>RECUPERADOS</small><strong id="recovered">0</strong></article>
+<article><small>INTEGRADOS</small><strong id="integrated">0</strong></article>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><div><span class="kicker">BEMBOS COMPRAS</span><h2>Registrar pedido</h2></div><span class="chip">Catálogo de prueba</span></div>
+<form id="orderForm"><div id="catalog" class="catalog"></div>
+<div class="form-foot"><label>Canal de venta<select id="channel"><option>App</option><option>Web</option><option>Delivery</option><option>Tienda / POS</option></select></label><div class="totalbox">Total <b id="orderTotal">S/ 0.00</b></div><button class="btn red" type="submit">Enviar pedido</button></div></form>
+<div id="receipt" class="receipt hidden"></div></section>
+<section class="panel"><div class="panel-head"><div><span class="kicker">CENTRO DE CONTROL</span><h2>Continuidad operativa</h2></div></div>
+<p class="muted">Simula una interrupción del procesamiento digital sin perder los pedidos recibidos.</p>
+<div class="control-actions"><button id="pauseBtn" class="btn danger">Pausar canal digital</button><button id="backupBtn" class="btn dark" disabled>Preparar respaldo</button><button id="resumeBtn" class="btn red" disabled>Reanudar y procesar cola</button></div>
+<div class="process"><span id="step1" class="step">1 · Pausa</span><span id="step2" class="step">2 · Respaldo</span><span id="step3" class="step">3 · Recuperación</span></div>
+<div class="note">Los datos de esta demostración se guardan en el almacenamiento local del navegador.</div></section>
+</div>
+<section class="panel"><div class="panel-head"><div><span class="kicker">SEGUIMIENTO</span><h2>Pedidos registrados</h2></div><div class="tools"><input id="search" placeholder="Buscar referencia o canal"><select id="filter"><option value="Todos">Todos los estados</option><option>En cola</option><option>Recuperado</option><option>Integrado</option></select><button id="csvBtn" class="btn outline">Exportar CSV ↓</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>REFERENCIA</th><th>CANAL</th><th>HORA</th><th>PRODUCTOS</th><th>IMPORTE</th><th>ESTADO</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><span class="kicker">TRAZABILIDAD</span><h2>Bitácora de incidentes</h2></div></div><div id="incidentLog" class="log empty">Todavía no hay incidentes registrados.</div></section>
+<footer>Proyecto académico · Precios de prueba · No procesa pagos reales</footer>
+</main>
+<dialog id="detailDialog"><div class="dialog-head"><h2>Detalle del pedido</h2><button id="closeDialog" class="close">×</button></div><div id="detailContent"></div></dialog>
+<script src="app.js"></script></body></html>
